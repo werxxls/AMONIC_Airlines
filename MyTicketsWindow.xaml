@@ -1,0 +1,145 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.MyTicketsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Мои билеты"
+    Width="900"
+    Height="600"
+    WindowStartupLocation="CenterOwner">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            FontSize="20"
+            FontWeight="Bold"
+            Foreground="{StaticResource AmonicBlue}"
+            Text="Мои билеты" />
+
+        <DataGrid
+            x:Name="TicketsGrid"
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            AutoGenerateColumns="False"
+            IsReadOnly="True"
+            SelectionChanged="TicketsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding BookingRef}"
+                    Header="Номер брони" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding FlightNumber}"
+                    Header="Рейс" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Route}"
+                    Header="Маршрут" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding FlightDate}"
+                    Header="Дата" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding FlightTime}"
+                    Header="Время" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding PassengerName}"
+                    Header="Пассажир" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding CabinType}"
+                    Header="Класс" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Cost}"
+                    Header="Цена" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Status}"
+                    Header="Статус" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            Padding="10"
+            Style="{StaticResource OrangeBorder}">
+            <StackPanel>
+                <TextBlock
+                    Margin="0,0,0,8"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Foreground="{StaticResource AmonicBlue}"
+                    Text="Дополнительные услуги к выбранному билету:" />
+                <DataGrid
+                    x:Name="ServicesGrid"
+                    Height="150"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding ServiceName}"
+                            Header="Услуга" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding Price}"
+                            Header="Цена" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                    <TextBlock FontWeight="SemiBold" Text="Итого за услуги: " />
+                    <TextBlock
+                        x:Name="ServicesTotal"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource AmonicOrange}"
+                        Text="0.00" />
+                    <TextBlock FontWeight="SemiBold" Text=" $" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel
+            Grid.Row="3"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                x:Name="PurchaseServicesButton"
+                Width="180"
+                Height="32"
+                Margin="0,10,10,0"
+                HorizontalAlignment="Center"
+                Click="PurchaseServicesButton_Click"
+                Content="Купить доп. услуги"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="DeleteServiceButton"
+                Width="150"
+                Height="32"
+                Margin="10,10,10,0"
+                HorizontalAlignment="Center"
+                Click="DeleteServiceButton_Click"
+                Content="Удалить услуги"
+                Style="{StaticResource DangerButton}" />
+            <Button
+                x:Name="ExitButton"
+                Width="120"
+                Height="32"
+                Margin="10,10,0,0"
+                HorizontalAlignment="Center"
+                Click="ExitButton_Click"
+                Content="Выйти" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,189 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.ManageFlightSchedules"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Управление расписанием"
+    Width="800"
+    Height="450"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border
+            Grid.Row="0"
+            Margin="0,0,0,5"
+            Padding="8"
+            Style="{StaticResource OrangeBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="5,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Text="Вылет" />
+                <ComboBox
+                    x:Name="FilterFrom"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Width="120"
+                    Margin="50,3,5,3"
+                    HorizontalAlignment="Right" />
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Text="Прилет" />
+                <ComboBox
+                    x:Name="FilterTo"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Width="120"
+                    Margin="50,3,5,3"
+                    HorizontalAlignment="Right" />
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Margin="5,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Text="Фильтр по" />
+                <ComboBox
+                    x:Name="FilterType"
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Width="120"
+                    Margin="50,3,5,3"
+                    HorizontalAlignment="Right" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="5,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Text="Дата отправления" />
+                <ComboBox
+                    x:Name="FilterDate"
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Width="120"
+                    Margin="50,3,5,3"
+                    HorizontalAlignment="Right" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5,0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Text="Номер рейса" />
+                <ComboBox
+                    x:Name="FilterFlightNumber"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Width="120"
+                    Margin="50,3,5,3"
+                    HorizontalAlignment="Right" />
+
+                <Button
+                    x:Name="ApplyFilterButton"
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Width="100"
+                    Height="30"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Click="ApplyFilterButton_Click"
+                    Content="Применить"
+                    Style="{StaticResource PrimaryActionButton}" />
+            </Grid>
+        </Border>
+
+        <DataGrid
+            x:Name="FlightsGrid"
+            Grid.Row="1"
+            Margin="0,0,0,5"
+            AutoGenerateColumns="False"
+            SelectionChanged="FlightsGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Date}"
+                    Header="Дата" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Time}"
+                    Header="Время" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding FromAirport}"
+                    Header="Вылет" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding ToAirport}"
+                    Header="Прилет" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding AircraftName}"
+                    Header="Самолет" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding FlightNumber}"
+                    Header="Номер" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding EconomyPrice}"
+                    Header="Эконом" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding BusinessPrice}"
+                    Header="Бизнес" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding FirstPrice}"
+                    Header="Первый" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel
+            Grid.Row="2"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                x:Name="CancelFlightButton"
+                Width="130"
+                Height="32"
+                Margin="5"
+                Click="CancelFlightButton_Click"
+                Content="Отменить рейс"
+                Style="{StaticResource DangerButton}" />
+            <Button
+                x:Name="EditFlightButton"
+                Width="130"
+                Height="32"
+                Margin="5"
+                Click="EditFlightButton_Click"
+                Content="Изменить рейс"
+                Style="{StaticResource PrimaryActionButton}" />
+        </StackPanel>
+    </Grid>
+</Window>

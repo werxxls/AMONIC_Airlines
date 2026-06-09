@@ -1,0 +1,196 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.PurchaseAmentities"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Приобретение услуг"
+    Width="750"
+    Height="520"
+    WindowStartupLocation="CenterOwner">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            x:Name="BookingSelectPanel"
+            Grid.Row="0"
+            Margin="0,0,0,10"
+            Orientation="Horizontal">
+            <TextBlock
+                VerticalAlignment="Center"
+                FontWeight="SemiBold"
+                Text="Номер бронирования:" />
+            <ComboBox
+                x:Name="FlightSelect"
+                Width="180"
+                Margin="10,0,15,0"
+                SelectionChanged="FlightSelect_SelectionChanged" />
+            <Button
+                x:Name="ShowServicesButton"
+                Width="140"
+                Height="30"
+                Click="ShowServicesButton_Click"
+                Content="Показать услуги"
+                Style="{StaticResource PrimaryActionButton}" />
+        </StackPanel>
+
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Padding="10"
+            Style="{StaticResource OrangeBorder}">
+            <StackPanel>
+                <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
+                    <TextBlock
+                        Width="110"
+                        FontWeight="SemiBold"
+                        Text="Пассажир:" />
+                    <TextBlock x:Name="FIO" Text="" />
+                    <TextBlock
+                        Width="120"
+                        Margin="20,0,0,0"
+                        FontWeight="SemiBold"
+                        Text="Тип билета:" />
+                    <TextBlock x:Name="CabinType" Text="" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock
+                        Width="110"
+                        FontWeight="SemiBold"
+                        Text="Рейс:" />
+                    <TextBlock x:Name="FlightInfo" Text="" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            Padding="12"
+            Style="{StaticResource OrangeBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <CheckBox
+                        x:Name="ServiceDrinks"
+                        Margin="0,5"
+                        Checked="Service_CheckedChanged"
+                        Content="Soft Drinks (бесплатно)"
+                        Unchecked="Service_CheckedChanged" />
+                    <CheckBox
+                        x:Name="ServiceWifi50"
+                        Margin="0,5"
+                        Checked="Service_CheckedChanged"
+                        Content="Wi-Fi 50 mb (бесплатно)"
+                        Unchecked="Service_CheckedChanged" />
+                    <CheckBox
+                        x:Name="ServiceEmptySeat"
+                        Margin="0,5"
+                        Checked="Service_CheckedChanged"
+                        Content="Next Seat Free (30$)"
+                        Unchecked="Service_CheckedChanged" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <CheckBox
+                        x:Name="ServiceWifi250"
+                        Margin="0,5"
+                        Checked="Service_CheckedChanged"
+                        Content="Wi-Fi 250 mb (25$)"
+                        Unchecked="Service_CheckedChanged" />
+                    <CheckBox
+                        x:Name="ServiceExtraBaggage"
+                        Margin="0,5"
+                        Checked="Service_CheckedChanged"
+                        Content="Extra Bag (15$)"
+                        Unchecked="Service_CheckedChanged" />
+                    <CheckBox
+                        x:Name="ServiceLaptop"
+                        Margin="0,5"
+                        Checked="Service_CheckedChanged"
+                        Content="Laptop Rental (15$)"
+                        Unchecked="Service_CheckedChanged" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border
+            Grid.Row="3"
+            Margin="0,0,0,10"
+            Padding="12"
+            Style="{StaticResource OrangeBorder}">
+            <StackPanel>
+                <StackPanel Margin="0,3" Orientation="Horizontal">
+                    <TextBlock Width="140" Text="Выбранные товары:" />
+                    <TextBlock x:Name="SelectedItems" Text="-" />
+                </StackPanel>
+                <StackPanel Margin="0,3" Orientation="Horizontal">
+                    <TextBlock Width="140" Text="Стоимость услуг:" />
+                    <TextBlock x:Name="ServicesCost" Text="0" />
+                </StackPanel>
+                <StackPanel Margin="0,3" Orientation="Horizontal">
+                    <TextBlock Width="140" Text="Налоги и пошлина (5%):" />
+                    <TextBlock x:Name="Taxes" Text="0" />
+                </StackPanel>
+                <StackPanel Margin="0,8,0,3" Orientation="Horizontal">
+                    <TextBlock
+                        Width="140"
+                        FontWeight="Bold"
+                        Text="Общая сумма:" />
+                    <TextBlock
+                        x:Name="TotalAmount"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource AmonicOrange}"
+                        Text="0" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Button
+                x:Name="DeleteButton"
+                Grid.Column="0"
+                Width="100"
+                Height="32"
+                Margin="0,0,5,0"
+                HorizontalAlignment="Left"
+                Click="DeleteButton_Click"
+                Content="Удалить"
+                Style="{StaticResource DangerButton}" />
+
+            <StackPanel
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button
+                    x:Name="SaveButton"
+                    Width="160"
+                    Height="32"
+                    Margin="5"
+                    Click="SaveButton_Click"
+                    Content="Сохранить"
+                    Style="{StaticResource PrimaryActionButton}" />
+                <Button
+                    x:Name="ExitButton"
+                    Width="100"
+                    Height="32"
+                    Margin="5"
+                    Click="ExitButton_Click"
+                    Content="Выйти" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

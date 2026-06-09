@@ -1,0 +1,321 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.SurveyWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Опрос"
+    Width="600"
+    Height="700"
+    ResizeMode="CanResize"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            FontSize="20"
+            FontWeight="Bold"
+            Foreground="{StaticResource AmonicBlue}"
+            Text="Опрос удовлетворенности полетом" />
+
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,15"
+            Padding="15"
+            Style="{StaticResource OrangeBorder}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="Вылет" />
+                <ComboBox
+                    x:Name="FromAirport"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5" />
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="Прилет" />
+                <ComboBox
+                    x:Name="ToAirport"
+                    Grid.Row="0"
+                    Grid.Column="3"
+                    Margin="5" />
+
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="4"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="Возраст" />
+                <TextBox
+                    x:Name="Age"
+                    Grid.Row="0"
+                    Grid.Column="5"
+                    Margin="5" />
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="Пол:" />
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Margin="5"
+                    Orientation="Horizontal">
+                    <RadioButton
+                        x:Name="MaleGender"
+                        Margin="0,0,15,0"
+                        Content="Мужской" />
+                    <RadioButton x:Name="FemaleGender" Content="Женский" />
+                </StackPanel>
+
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    Text="Тип класса:" />
+                <StackPanel
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Grid.ColumnSpan="3"
+                    Margin="5"
+                    Orientation="Horizontal">
+                    <RadioButton
+                        x:Name="EconomyClass"
+                        Margin="0,0,15,0"
+                        Content="Эконом" />
+                    <RadioButton
+                        x:Name="BusinessClass"
+                        Margin="0,0,15,0"
+                        Content="Бизнес" />
+                    <RadioButton x:Name="FirstClass" Content="Первый" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="10"
+                    Style="{StaticResource OrangeBorder}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,10"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Text="1. Пожалуйста, оцените самолет" />
+                        <StackPanel Margin="10,0,0,0">
+                            <RadioButton
+                                x:Name="Q1_Excellent"
+                                Margin="0,3"
+                                Content="Отлично" />
+                            <RadioButton
+                                x:Name="Q1_VeryGood"
+                                Margin="0,3"
+                                Content="Очень хорошо" />
+                            <RadioButton
+                                x:Name="Q1_Good"
+                                Margin="0,3"
+                                Content="Хорошо" />
+                            <RadioButton
+                                x:Name="Q1_Satisfactory"
+                                Margin="0,3"
+                                Content="Удовлетворительно" />
+                            <RadioButton
+                                x:Name="Q1_NeedsImprovement"
+                                Margin="0,3"
+                                Content="Требует улучшения" />
+                            <RadioButton
+                                x:Name="Q1_Poor"
+                                Margin="0,3"
+                                Content="Плохо" />
+                            <RadioButton
+                                x:Name="Q1_DontKnow"
+                                Margin="0,3"
+                                Content="Не знаю" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="10"
+                    Style="{StaticResource OrangeBorder}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,10"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Text="2. Пожалуйста, оцените бортпроводников" />
+                        <StackPanel Margin="10,0,0,0">
+                            <RadioButton
+                                x:Name="Q2_Excellent"
+                                Margin="0,3"
+                                Content="Отлично" />
+                            <RadioButton
+                                x:Name="Q2_VeryGood"
+                                Margin="0,3"
+                                Content="Очень хорошо" />
+                            <RadioButton
+                                x:Name="Q2_Good"
+                                Margin="0,3"
+                                Content="Хорошо" />
+                            <RadioButton
+                                x:Name="Q2_Satisfactory"
+                                Margin="0,3"
+                                Content="Удовлетворительно" />
+                            <RadioButton
+                                x:Name="Q2_NeedsImprovement"
+                                Margin="0,3"
+                                Content="Требует улучшения" />
+                            <RadioButton
+                                x:Name="Q2_Poor"
+                                Margin="0,3"
+                                Content="Плохо" />
+                            <RadioButton
+                                x:Name="Q2_DontKnow"
+                                Margin="0,3"
+                                Content="Не знаю" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="10"
+                    Style="{StaticResource OrangeBorder}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,10"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Text="3. Пожалуйста, оцените развлечения на борту самолета" />
+                        <StackPanel Margin="10,0,0,0">
+                            <RadioButton
+                                x:Name="Q3_Excellent"
+                                Margin="0,3"
+                                Content="Отлично" />
+                            <RadioButton
+                                x:Name="Q3_VeryGood"
+                                Margin="0,3"
+                                Content="Очень хорошо" />
+                            <RadioButton
+                                x:Name="Q3_Good"
+                                Margin="0,3"
+                                Content="Хорошо" />
+                            <RadioButton
+                                x:Name="Q3_Satisfactory"
+                                Margin="0,3"
+                                Content="Удовлетворительно" />
+                            <RadioButton
+                                x:Name="Q3_NeedsImprovement"
+                                Margin="0,3"
+                                Content="Требует улучшения" />
+                            <RadioButton
+                                x:Name="Q3_Poor"
+                                Margin="0,3"
+                                Content="Плохо" />
+                            <RadioButton
+                                x:Name="Q3_DontKnow"
+                                Margin="0,3"
+                                Content="Не знаю" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Margin="0,0,0,10"
+                    Padding="10"
+                    Style="{StaticResource OrangeBorder}">
+                    <StackPanel>
+                        <TextBlock
+                            Margin="0,0,0,10"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Text="4. Пожалуйста, оцените стоимость билета" />
+                        <StackPanel Margin="10,0,0,0">
+                            <RadioButton
+                                x:Name="Q4_Excellent"
+                                Margin="0,3"
+                                Content="Отлично" />
+                            <RadioButton
+                                x:Name="Q4_VeryGood"
+                                Margin="0,3"
+                                Content="Очень хорошо" />
+                            <RadioButton
+                                x:Name="Q4_Good"
+                                Margin="0,3"
+                                Content="Хорошо" />
+                            <RadioButton
+                                x:Name="Q4_Satisfactory"
+                                Margin="0,3"
+                                Content="Удовлетворительно" />
+                            <RadioButton
+                                x:Name="Q4_NeedsImprovement"
+                                Margin="0,3"
+                                Content="Требует улучшения" />
+                            <RadioButton
+                                x:Name="Q4_Poor"
+                                Margin="0,3"
+                                Content="Плохо" />
+                            <RadioButton
+                                x:Name="Q4_DontKnow"
+                                Margin="0,3"
+                                Content="Не знаю" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                Width="130"
+                Height="35"
+                Margin="5"
+                Click="SaveButton_Click"
+                Content="Сохранить"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                Width="100"
+                Height="35"
+                Margin="5"
+                Click="ExitButton_Click"
+                Content="Выйти" />
+        </StackPanel>
+    </Grid>
+</Window>

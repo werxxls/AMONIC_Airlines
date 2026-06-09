@@ -1,0 +1,80 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="AMONIC Airlines - Вход"
+    Width="800"
+    Height="450"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.5*" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="0.5*" />
+        </Grid.ColumnDefinitions>
+
+        <Image
+            Grid.Row="0"
+            Grid.ColumnSpan="3"
+            Margin="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Source="Images/AMONIC_Logo.png"
+            Stretch="Uniform" />
+        <StackPanel
+            Grid.Row="2"
+            Grid.Column="1"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                Name="LoginButton"
+                Width="160"
+                Height="35"
+                Margin="10"
+                Click="LoginButton_Click"
+                Content="Войти"
+                Style="{StaticResource PrimaryActionButton}"
+                TabIndex="2" />
+            <Button
+                Name="LogoutButton"
+                Width="160"
+                Height="35"
+                Margin="10"
+                Click="LogoutButton_Click"
+                Content="Выйти"
+                TabIndex="3" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="0"
+            VerticalAlignment="Center">
+            <TextBlock
+                Margin="30,10"
+                FontSize="20"
+                Text="Почта:" />
+            <TextBlock
+                Margin="30,10"
+                FontSize="20"
+                Text="Пароль:" />
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            Orientation="Vertical">
+            <TextBox
+                x:Name="EmailTextBox"
+                Margin="0,0,0,20"
+                TabIndex="0" />
+            <PasswordBox x:Name="PasswordTextBox" TabIndex="1" />
+        </StackPanel>
+    </Grid>
+</Window>

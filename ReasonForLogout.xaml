@@ -1,0 +1,78 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.ReasonForLogout"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Причина выхода"
+    Width="800"
+    Height="450"
+    WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.25*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="0.3*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <TextBlock Text="Не обнаружен выход из системы при вашем последнем входе" />
+            <TextBlock
+                x:Name="DataLastLogout"
+                Margin="10,0"
+                Text="00/00/0000" />
+            <TextBlock Text="в" />
+            <TextBlock
+                x:Name="LastLogoutTime"
+                Margin="10,0"
+                Text="00:00" />
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="1"
+            Margin="10"
+            HorizontalAlignment="Left"
+            FontSize="20"
+            Text="Причина: " />
+
+        <TextBox
+            x:Name="ReasonForLog"
+            Grid.Row="2"
+            Margin="10"
+            FontSize="20" />
+
+        <StackPanel
+            Grid.Row="3"
+            VerticalAlignment="Center"
+            Orientation="Horizontal">
+            <RadioButton
+                x:Name="SoftwareCrash"
+                Margin="20"
+                VerticalContentAlignment="Center"
+                Content="Программный сбой"
+                GroupName="ChoiceCrash"
+                IsChecked="True" />
+            <RadioButton
+                x:Name="SystemCrash"
+                Margin="20"
+                VerticalContentAlignment="Center"
+                Content="Системный сбой"
+                GroupName="ChoiceCrash" />
+        </StackPanel>
+
+        <Button
+            x:Name="ConfirmButton"
+            Grid.Row="3"
+            Width="160"
+            Height="35"
+            Margin="20,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Click="ConfirmButton_Click"
+            Content="Подтвердить"
+            Style="{StaticResource PrimaryActionButton}" />
+    </Grid>
+</Window>

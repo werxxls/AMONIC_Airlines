@@ -1,0 +1,120 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.MainMenuForUser"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="AMONIC Airlines - Личный кабинет"
+    Width="900"
+    Height="500"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="0"
+            Margin="0,0,0,10"
+            Orientation="Horizontal">
+            <Button
+                x:Name="SearchFlightsButton"
+                Width="120"
+                Height="32"
+                Margin="5"
+                Click="SearchFlightsButton_Click"
+                Content="Поиск рейсов"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="MyTicketsButton"
+                Width="120"
+                Height="32"
+                Margin="5"
+                Click="MyTicketsButton_Click"
+                Content="Мои билеты"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="PurchaseServicesButton"
+                Width="180"
+                Height="32"
+                Margin="5"
+                Click="PurchaseServicesButton_Click"
+                Content="Приобрести доп. услуги"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="SurveyButton"
+                Width="140"
+                Height="32"
+                Margin="5"
+                Click="SurveyButton_Click"
+                Content="Пройти опрос"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="LogoutReasonButton"
+                Width="160"
+                Height="32"
+                Margin="5"
+                Click="LogoutReasonButton_Click"
+                Content="Причины для выхода"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="LogoutButton"
+                Width="100"
+                Height="32"
+                Margin="5"
+                HorizontalAlignment="Right"
+                Click="LogoutButton_Click"
+                Content="Выйти" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock
+                x:Name="WelcomeUser"
+                Margin="0,0,0,10"
+                FontSize="16"
+                FontWeight="SemiBold" />
+            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                <TextBlock Text="Время в системе (за 30 дн): " />
+                <TextBlock
+                    x:Name="TimeSpent"
+                    FontWeight="Bold"
+                    Text="00:00:00" />
+                <TextBlock Margin="15,0" Text="|" />
+                <TextBlock Text="Количество сбоев: " />
+                <TextBlock
+                    x:Name="CrashCount"
+                    FontWeight="Bold"
+                    Text="0" />
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid
+            x:Name="UserGrid"
+            Grid.Row="2"
+            Margin="0,0,0,0"
+            AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Date}"
+                    Header="Дата" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding LoginTime}"
+                    Header="Время входа" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding LogoutTime}"
+                    Header="Время выхода" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding TimeSpent}"
+                    Header="Время в системе (мин)" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding ExitReason}"
+                    Header="Причина выхода" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

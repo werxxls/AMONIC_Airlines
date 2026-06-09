@@ -1,0 +1,146 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.TrackingHistoryWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="История входов/выходов пользователей"
+    Width="1000"
+    Height="600"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            FontSize="20"
+            FontWeight="Bold"
+            Foreground="{StaticResource AmonicBlue}"
+            Text="История входов/выходов пользователей" />
+
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Padding="10"
+            Style="{StaticResource OrangeBorder}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center"
+                    FontWeight="SemiBold"
+                    Text="Пользователь:" />
+                <ComboBox
+                    x:Name="UserFilter"
+                    Width="200"
+                    Margin="0,0,20,0"
+                    SelectionChanged="Filter_SelectionChanged">
+                    <ComboBoxItem Content="Все пользователи" IsSelected="True" />
+                </ComboBox>
+
+                <TextBlock
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center"
+                    FontWeight="SemiBold"
+                    Text="Причина:" />
+                <ComboBox
+                    x:Name="ReasonFilter"
+                    Width="200"
+                    Margin="0,0,20,0"
+                    SelectionChanged="Filter_SelectionChanged">
+                    <ComboBoxItem Content="Все причины" IsSelected="True" />
+                    <ComboBoxItem Content="Нормальный выход" />
+                    <ComboBoxItem Content="Программный сбой" />
+                    <ComboBoxItem Content="Системный сбой" />
+                    <ComboBoxItem Content="Другое" />
+                </ComboBox>
+
+                <Button
+                    Width="100"
+                    Height="30"
+                    Click="RefreshButton_Click"
+                    Content="Обновить"
+                    Style="{StaticResource PrimaryActionButton}" />
+            </StackPanel>
+        </Border>
+
+        <Border
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            Padding="10"
+            VerticalAlignment="Top"
+            Style="{StaticResource OrangeBorder}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Margin="0,0,20,0">
+                    <Run FontWeight="SemiBold" Text="Всего записей: " />
+                    <Run x:Name="TotalRecords" Text="0" />
+                </TextBlock>
+                <TextBlock Margin="0,0,20,0">
+                    <Run FontWeight="SemiBold" Text="Нормальных выходов: " />
+                    <Run
+                        x:Name="NormalExits"
+                        Foreground="Green"
+                        Text="0" />
+                </TextBlock>
+                <TextBlock Margin="0,0,20,0">
+                    <Run FontWeight="SemiBold" Text="Сбоев: " />
+                    <Run
+                        x:Name="CrashExits"
+                        Foreground="Red"
+                        Text="0" />
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <DataGrid
+            x:Name="TrackingGrid"
+            Grid.Row="2"
+            Margin="0,60,0,0"
+            AutoGenerateColumns="False"
+            IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding UserId}"
+                    Header="ID пользователя" />
+                <DataGridTextColumn
+                    Width="2*"
+                    Binding="{Binding UserName}"
+                    Header="Пользователь" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding Date}"
+                    Header="Дата" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding BeginTime}"
+                    Header="Время входа" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding EndTime}"
+                    Header="Время выхода" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding TimeSpent}"
+                    Header="Время (мин)" />
+                <DataGridTextColumn
+                    Width="3*"
+                    Binding="{Binding ReasonForLogout}"
+                    Header="Причина выхода" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button
+            Grid.Row="3"
+            Width="120"
+            Height="32"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Center"
+            Click="CloseButton_Click"
+            Content="Закрыть" />
+    </Grid>
+</Window>

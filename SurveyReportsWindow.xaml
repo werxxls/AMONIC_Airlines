@@ -1,0 +1,144 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.SurveyReportsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Отчёты по удовлетворённости полётами"
+    Width="900"
+    Height="550"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            FontSize="22"
+            FontWeight="Bold"
+            Foreground="{StaticResource AmonicBlue}"
+            Text="Отчёты по удовлетворённости полётами" />
+
+        <StackPanel
+            Grid.Row="1"
+            Margin="0,0,0,15"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                x:Name="SummaryButton"
+                Width="180"
+                Height="35"
+                Margin="5"
+                Click="SummaryButton_Click"
+                Content="Сводка результатов"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="DetailedButton"
+                Width="180"
+                Height="35"
+                Margin="5"
+                Click="DetailedButton_Click"
+                Content="Детальные результаты"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="ExitButton"
+                Width="100"
+                Height="35"
+                Margin="5"
+                Click="ExitButton_Click"
+                Content="Выход" />
+        </StackPanel>
+
+        <DataGrid
+            x:Name="SurveyDataGrid"
+            Grid.Row="2"
+            AutoGenerateColumns="False"
+            BorderThickness="0"
+            GridLinesVisibility="Horizontal"
+            HeadersVisibility="Column"
+            RowHeight="35">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Question}"
+                    Header="Вопрос / Оценка" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Total}"
+                    Header="Всего" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Male}"
+                    Header="Муж." />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Female}"
+                    Header="Жен." />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Age18_24}"
+                    Header="18-24" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Age25_39}"
+                    Header="25-39" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Age40_59}"
+                    Header="40-59" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Age60Plus}"
+                    Header="60+" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Economy}"
+                    Header="Эконом" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding Business}"
+                    Header="Бизнес" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding First}"
+                    Header="Первый" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding AUH}"
+                    Header="AUH" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding BAH}"
+                    Header="BAH" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding DOH}"
+                    Header="DOH" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding RYU}"
+                    Header="RYU" />
+                <DataGridTextColumn
+                    Width="auto"
+                    Binding="{Binding CAI}"
+                    Header="CAI" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,15,0,0"
+            HorizontalAlignment="Center">
+            <Button
+                x:Name="CloseButton"
+                Width="100"
+                Height="32"
+                Click="ExitButton_Click"
+                Content="Закрыть" />
+        </StackPanel>
+    </Grid>
+</Window>

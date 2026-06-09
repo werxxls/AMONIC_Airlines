@@ -1,0 +1,156 @@
+﻿<Window
+    x:Class="AMONIC_Airlines.MainMenuForAdministrator"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="AMONIC Airlines - Администратор"
+    Width="1120"
+    Height="650"
+    WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer
+            Grid.Row="0"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,0,10" Orientation="Horizontal">
+                <Button
+                    x:Name="AddUserButton"
+                    Width="180"
+                    Height="32"
+                    Margin="3"
+                    Click="AddUserButton_Click"
+                    Content="Добавить пользователя"
+                    Style="{StaticResource PrimaryActionButton}" />
+                <Button
+                    x:Name="ManageFlightsButton"
+                    Width="180"
+                    Height="32"
+                    Margin="3"
+                    Click="ManageFlightsButton_Click"
+                    Content="Управление расписанием"
+                    Style="{StaticResource PrimaryActionButton}" />
+                <Button
+                    x:Name="ApplyChangesButton"
+                    Width="160"
+                    Height="32"
+                    Margin="3"
+                    Click="ApplyChangesButton_Click"
+                    Content="Применить изменения"
+                    Style="{StaticResource PrimaryActionButton}" />
+                <Button
+                    x:Name="ShortSummaryButton"
+                    Width="120"
+                    Height="32"
+                    Margin="3"
+                    Click="ShortSummaryButton_Click"
+                    Content="Краткая сводка"
+                    Style="{StaticResource PrimaryActionButton}" />
+                <Button
+                    x:Name="SurveyReportsButton"
+                    Width="140"
+                    Height="32"
+                    Margin="3"
+                    Click="SurveyReportsButton_Click"
+                    Content="Отчёты опросов"
+                    Style="{StaticResource PrimaryActionButton}" />
+                <Button
+                    x:Name="LogoutButton"
+                    Width="90"
+                    Height="32"
+                    Margin="3"
+                    Click="LogoutButton_Click"
+                    Content="Выйти" />
+                <Button
+                    x:Name="TrackingHistoryButton"
+                    Width="180"
+                    Height="35"
+                    Margin="5"
+                    Click="TrackingHistoryButton_Click"
+                    Content="История входов/выходов"
+                    Style="{StaticResource PrimaryActionButton}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel
+            Grid.Row="1"
+            Margin="5,0,0,15"
+            Orientation="Horizontal">
+            <TextBlock
+                Margin="10,0,10,0"
+                FontSize="14"
+                Text="Фильтр:" />
+            <ComboBox
+                x:Name="OfficeFilter"
+                Width="150"
+                SelectionChanged="OfficeFilter_SelectionChanged">
+                <ComboBoxItem Content="Все пользователи" IsSelected="True" />
+            </ComboBox>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <DataGrid
+                x:Name="UserGrid"
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                CanUserDeleteRows="False"
+                IsReadOnly="True"
+                SelectionChanged="UserGrid_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Firstname}"
+                        Header="Имя" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Lastname}"
+                        Header="Фамилия" />
+                    <DataGridTextColumn
+                        Width="80"
+                        Binding="{Binding Age}"
+                        Header="Возраст" />
+                    <DataGridTextColumn
+                        Width="100"
+                        Binding="{Binding Role}"
+                        Header="Роль" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Email}"
+                        Header="Почта" />
+                    <DataGridTextColumn
+                        Width="100"
+                        Binding="{Binding Office}"
+                        Header="Офис" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </ScrollViewer>
+
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal">
+            <Button
+                x:Name="ChangeRoleButton"
+                Width="150"
+                Height="35"
+                Margin="5"
+                Click="ChangeRoleButton_Click"
+                Content="Изменить роль"
+                Style="{StaticResource PrimaryActionButton}" />
+            <Button
+                x:Name="ToggleAccessButton"
+                Width="150"
+                Height="35"
+                Margin="5"
+                Click="ToggleAccessButton_Click"
+                Content="Вкл/Выкл вход"
+                Style="{StaticResource DangerButton}" />
+        </StackPanel>
+    </Grid>
+</Window>
